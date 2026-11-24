@@ -1,84 +1,181 @@
-# Dorm Bill Splitter and Payment Tracker
 
-## Project description
-A Java console application for managing dormitory residents, slot assignments, shared bills, individual payments, and balances.
+# 1. Project Title
 
-## Problem being addressed
-Manual splitting of dorm bills and tracking partial payments can lead to incorrect balances and confusion.
+Dorm Bill Splitter and Payment Tracker
 
-## Project objectives
-- Manage resident and slot records.
-- Split each bill equally across occupied slots, then across occupants within each slot.
-- Record payments and report balances by resident and billing period.
-- Save and reload records.
+## 2. Project Description
 
-## Target users
-Dormitory manager and residents (manager-operated console interface).
+The Dorm Bill Splitter and Payment Tracker is a Java-based console application designed to manage dormitory residents, slot assignments, shared bills, individual payments, and outstanding balances. The system simplifies bill allocation and payment tracking while maintaining organized records through local file storage.
 
-## Main features
-Resident management; slot management; bill management; payment management; slot balance; resident status; billing-period reports; file persistence.
+## 3. Problem Being Addressed
 
-## Technologies used
-Java 17+, standard Java library, console interface, Java object serialization.
+Manually dividing shared dormitory expenses and tracking individual payments can lead to calculation errors, inaccurate balances, misplaced records, and misunderstandings among residents. The system addresses these problems by automating bill allocation, payment tracking, and record management.
 
-## Team members and roles
-- Calingasan, Yael John P. — Lead Programmer
-- Malubago, John Dominic M. — Team Leader
-- Montalbo, Alexander John P. — Documentation 
-- Mortel, Paul Adrian M. — Design Programmer
+## 4. Project Objectives
 
-## OOP concepts demonstrated
-Classes/objects (`Resident`, `Slot`, `Bill`, `Payment`); encapsulation (private fields and methods); abstraction (`Transaction`); inheritance (`Bill` and `Payment` extend `Transaction`); polymorphism (`description()`); exception handling; Java collections.
+- Manage dormitory resident and slot records.
+- Divide shared bills equally across occupied slots and distribute each slot's share among its occupants.
+- Record individual and partial payments.
+- Monitor outstanding balances by resident and slot.
+- Generate reports for specific billing periods.
+- Save and reload system records.
+- Apply Object-Oriented Programming (OOP) concepts in Java.
 
-## How to run
-Open a terminal in the project root:
+## 5. Target Users
+
+- **Dormitory Managers** – Manage resident records, slot assignments, bills, payments, and financial reports.
+- **Dormitory Residents** – Benefit from accurate bill allocations, organized payment records, and transparent outstanding balances.
+
+The system operates through a manager-controlled console interface.
+
+## 6. Main Features
+
+- **Resident Management** – Manage dormitory resident information.
+- **Slot Management** – Assign residents to available dormitory slots.
+- **Bill Management** – Record shared dormitory expenses.
+- **Automatic Bill Allocation** – Calculate individual bill shares based on occupied slots and their occupants.
+- **Payment Management** – Record individual and partial payments.
+- **Resident Payment Status** – Monitor resident payments and outstanding balances.
+- **Slot Balance** – View outstanding balances associated with dormitory slots.
+- **Billing-Period Reports** – Generate summaries of bills, payments, and balances.
+- **File Persistence** – Save and reload system records through local file storage.
+
+## 7. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Java 17+ | Primary programming language |
+| Java Standard Library | Core application functionality |
+| Java Collections Framework | Data organization and management |
+| Java Object Serialization | Saving and loading records |
+| Console Interface | User interaction |
+| Git | Version control |
+| GitHub | Repository hosting and collaboration |
+
+## 8. Team Members and Roles
+
+| Team Member | Role |
+|---|---|
+| Calingasan, Yael John P. | Lead Programmer |
+| Malubago, John Dominic M. | Team Leader |
+| Montalbo, Alexander John P. | Documentation |
+| Mortel, Paul Adrian M. | Design Programmer |
+
+## 9. OOP Concepts Demonstrated
+
+- **Classes and Objects** – Classes such as `Resident`, `Slot`, `Bill`, and `Payment` represent real-world entities and their corresponding attributes and behaviors.
+
+- **Encapsulation** – Private fields and controlled access through methods protect object data and maintain data integrity.
+
+- **Abstraction** – The abstract `Transaction` class defines common properties and behaviors shared by different transaction types.
+
+- **Inheritance** – The `Bill` and `Payment` classes extend the `Transaction` class, allowing them to reuse common properties and methods.
+
+- **Polymorphism** – The `description()` method is overridden by transaction subclasses to provide behavior specific to each transaction type.
+
+The system also demonstrates additional programming concepts, including:
+
+- Exception Handling
+- Java Collections
+- File Handling
+- Object Serialization
+- Modular Programming
+
+## 10. Instructions for Running the Program
+
+### Prerequisites
+
+- Java Development Kit (JDK) 17 or higher
+- Terminal or Command Prompt
+- Git (optional)
+
+### Step 1: Download the Repository
+
+Clone or download the project repository from GitHub.
+
+### Step 2: Open the Project Directory
+
+Open a terminal or command prompt in the project's root directory.
+
+### Step 3: Compile the Program
 
 ```bash
 javac -d out src/*.java
+```
+
+### Step 4: Run the Program
+
+```bash
 java -cp out Main
 ```
 
-On Windows PowerShell the same commands work. The program creates `dorm_records.dat` in the directory where it is launched.
+### Step 5: Use the Application
 
-## Sample screenshots
+Navigate through the main menu and select the desired operation for managing residents, slots, bills, payments, and reports.
 
-### 1. Main Menu
+The program creates a `dorm_records.dat` file in the directory where it is launched to store system records.
+
+The same compilation and execution commands can be used in Windows PowerShell.
+
+## 11. Sample Screenshots
+
+### Main Menu
+
 ![Main Menu](screenshots/01-main-menu.png)
 
-### 2. Resident Management
+### Resident Management
+
 ![Resident Management](screenshots/02-add-resident.png)
 
-### 3. Slot Management
+### Slot Management
+
 ![Slot Management](screenshots/03-slot-assignment.png)
 
-### 4. Bill Allocation
+### Bill Allocation
+
 ![Bill Allocation](screenshots/04-bill-allocation.png)
 
-### 5. Payment Management
+### Payment Management
+
 ![Payment Management](screenshots/05-payment-record.png)
 
-### 6. Resident Payment Status
+### Resident Payment Status
+
 ![Resident Status](screenshots/06-resident-status.png)
 
-### 7. Slot Balance
+### Slot Balance
+
 ![Slot Balance](screenshots/07-slot-balance.png)
 
-### 8. Generated Report
+### Generated Report
+
 ![Billing Report](screenshots/08-billing-report.png)
-  
 
-## Known limitations
-- Console-only, local single-user application.
-- No real payment gateway or online synchronization.
-- Current slot-balance view uses current occupants; historic bills retain original resident allocations.
-- The new separate-class serialization format is not compatible with existing `.dat` files created by the original single-file version. Back up old data before switching.
+## 12. Known Limitations
 
-## Future improvements
-- Historical Slot Occupancy Reports: Track previous resident assignments and slot occupancy changes.
-- Exportable Reports: Allow users to export billing and payment reports as PDF or CSV files.
-- Graphical User Interface (GUI): Develop a user-friendly interface to replace the console-based system.
+- The system currently operates through a console-based interface.
+- The application supports local, single-user operation only.
+- The system does not support online payment gateways or online synchronization.
+- The current slot-balance view uses current occupants, while historical bills retain their original resident allocations.
+- The separate-class serialization format is incompatible with existing `.dat` files created by the original single-file version. Existing records should be backed up before switching versions.
 
-User Authentication: Implement individual login accounts and access permissions for dorm managers and residents.
-## Documentation
-- [Project Proposal](docs/PROJECT-PROPOSAL.pdf)
-- [UML Class Diagram](docs/UML-Diagram.pdf)
+## 13. Future Improvements
+
+- **Historical Slot Occupancy Reports** – Track previous resident assignments and changes in slot occupancy.
+
+- **Exportable Reports** – Allow users to export billing and payment reports in PDF or CSV format.
+
+- **Graphical User Interface (GUI)** – Develop a user-friendly graphical interface to replace the console-based system.
+
+- **User Authentication** – Implement individual login accounts and access permissions for dormitory managers and residents.
+
+## 14. Project Contributors
+
+The following members contributed to the planning, development, design, testing, and documentation of the Dorm Bill Splitter and Payment Tracker:
+
+- Calingasan, Yael John P.
+- Malubago, John Dominic M.
+- Montalbo, Alexander John P.
+- Mortel, Paul Adrian M.
+
+Individual contributions and commit history can be viewed on the repository's [GitHub Contributors Page](../../graphs/contributors).
