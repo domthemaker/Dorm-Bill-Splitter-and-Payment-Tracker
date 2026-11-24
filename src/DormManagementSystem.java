@@ -63,7 +63,8 @@ public class DormManagementSystem {
         if(data.slots.isEmpty()){empty("slots");return;}
         for(Slot slot:data.slots.values()){
             List<Resident> people=residentsInSlot(slot.getId());
-            System.out.printf("SLOT %-12s | %d active resident(s)%n",slot.getId(),people.size());
+            String label=slot.getId().toUpperCase(Locale.ROOT).startsWith("SLOT ") ? slot.getId() : "SLOT "+slot.getId();
+            System.out.printf("%-17s | %d active resident(s)%n",label,people.size());
             for(Resident r:people)System.out.printf("    %-12s %s%n",r.getId(),r.getName());
             rule();
         }
@@ -111,7 +112,7 @@ public class DormManagementSystem {
     private static void slotMenu(){
         while(true){
             menu("Slot Management", "[1] Add Slot", "[2] Assign Resident", "[3] Unassign Resident",
-                "[4] View All Slots", "[0] Back to Main Menu");
+                "[4] View All Slots", "[5] Remove Slot", "[0] Back to Main Menu");
             int choice=readInt("Select an option: ");if(choice==0)return;
             switch(choice){
                 case 1:{header("Add Slot");String id=required("New slot number: ");
@@ -123,10 +124,27 @@ public class DormManagementSystem {
                     r.setSlotId(id);message("Resident assigned to slot "+id+".");break;}
                 case 3:{header("Unassign Resident");Resident r=findResident();if(r!=null){r.setSlotId(null);message("Resident unassigned.");}break;}
                 case 4:slotTable();break;
+                case 5:removeSlot();break;
                 default:message("Invalid selection.");
             }
             pause();
         }
+    }
+    private static void removeSlot(){
+        header("Remove Slot");
+        String id=required("Slot number to remove: ");
+        if(!data.slots.containsKey(id)){message("Slot not found.");return;}
+        for(Resident r:data.residents.values()){
+            if(id.equals(r.getSlotId())){
+                message("Cannot remove an occupied slot. Unassign all residents first.");
+                return;
+            }
+        }
+        if(!ask("Confirm removal of slot "+id+"? (Y/N): ").equalsIgnoreCase("Y")){
+            message("Slot removal cancelled.");return;
+        }
+        data.slots.remove(id);
+        message("Slot removed successfully.");
     }
     private static List<Resident> residentsInSlot(String slot){List<Resident> list=new ArrayList<>();
         for(Resident r:data.residents.values())if(r.isActive()&&slot.equals(r.getSlotId()))list.add(r);return list;}
