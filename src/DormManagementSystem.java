@@ -1,4 +1,3 @@
-import java.io.*;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
@@ -88,7 +87,7 @@ public class DormManagementSystem {
     private static void residentMenu(){
         while(true){
             menu("Resident Management", "[1] Add Resident", "[2] Update Resident",
-                "[3] Deactivate Resident", "[4] Search Resident", "[5] View All Residents", "[0] Back to Main Menu");
+                "[3] Deactivate Resident", "[4] Search Resident", "[5] View All Residents", "[6] Remove Resident", "[0] Back to Main Menu");
             int choice=readInt("Select an option: ");if(choice==0)return;
             switch(choice){
                 case 1:{header("Add Resident");String id=required("New resident ID: ");
@@ -100,10 +99,29 @@ public class DormManagementSystem {
                 case 4:{header("Search Resident");Resident r=findResident();if(r!=null){
                     System.out.printf("%-12s %-30s %-12s %-10s%n","ID","NAME","SLOT","STATUS");rule();printResident(r);}break;}
                 case 5:residentTable();break;
+                case 6:removeResident();break;
                 default:message("Invalid selection.");
             }
             pause();
         }
+    }
+    private static void removeResident(){
+        header("Remove Resident");
+        Resident r=findResident();
+        if(r==null)return;
+        String id=r.getId();
+        boolean hasBills=data.bills.stream().anyMatch(b->b.getShares().containsKey(id));
+        boolean hasPayments=data.payments.stream().anyMatch(p->p.getResidentId().equals(id));
+        if(hasBills||hasPayments){
+            message("Cannot remove resident with billing or payment records. Deactivate instead.");
+            return;
+        }
+        if(!ask("Permanently remove "+r.getName()+" ("+id+")? (Y/N): ").equalsIgnoreCase("Y")){
+            message("Resident removal cancelled.");return;
+        }
+        r.setSlotId(null);
+        data.residents.remove(id);
+        message("Resident removed successfully.");
     }
     private static void printResident(Resident r){
         System.out.printf("%-12s %-30s %-12s %-10s%n",shortText(r.getId(),12),shortText(r.getName(),30),
@@ -188,9 +206,12 @@ public class DormManagementSystem {
         if(shares==null){System.out.println("Assign residents to at least one slot first.");return;}
         Bill b=new Bill("B"+data.nextBill++,p,type,amount,shares);data.bills.add(b);
         header("Bill Allocation - "+b.getId());
-        System.out.printf("%-14s %15s%n","RESIDENT ID","SHARE");rule();
-        for(Map.Entry<String,BigDecimal> e:shares.entrySet())
-            System.out.printf("%-14s %15s%n",e.getKey(),peso(e.getValue()));
+        System.out.printf("%-14s %-14s %15s%n","RESIDENT ID","SLOT","SHARE");rule();
+        for(Map.Entry<String,BigDecimal> e:shares.entrySet()){
+            Resident r=data.residents.get(e.getKey());
+            String slot=(r!=null&&r.getSlotId()!=null)?r.getSlotId():"Unassigned";
+            System.out.printf("%-14s %-14s %15s%n",e.getKey(),slot,peso(e.getValue()));
+        }
         rule();message("Total bill: "+peso(amount));
     }
     private static Bill findBill(String id){for(Bill b:data.bills)if(b.getId().equals(id))return b;return null;}
@@ -220,11 +241,22 @@ public class DormManagementSystem {
             switch(choice){
                 case 1:{header("Record Payment");Resident r=findResident();if(r==null)break;
                     String p=period();BigDecimal amount=money("Payment amount: ");
-                    if(due(r.getId(),p).signum()==0){message("No bill allocation for this resident and period.");break;}
+                    BigDecimal totalDue=due(r.getId(),p);
+                    if(totalDue.signum()==0){message("No bill allocation for this resident and period.");break;}
                     LocalDate date;try{date=LocalDate.parse(required("Payment date (YYYY-MM-DD): "));}
                     catch(Exception e){message("Invalid date.");break;}
+                    BigDecimal prevPaid=paid(r.getId(),p);
+                    BigDecimal prevBalance=totalDue.subtract(prevPaid);
                     Payment payment=new Payment("P"+data.nextPayment++,p,r.getId(),amount,date);
-                    data.payments.add(payment);message("Payment "+payment.getId()+" recorded. Status: "+status(r.getId(),p));break;}
+                    data.payments.add(payment);
+                    BigDecimal remaining=totalDue.subtract(paid(r.getId(),p));
+                    message("Payment "+payment.getId()+" recorded. Status: "+status(r.getId(),p));
+                    rule();
+                    System.out.println("  Original Bill Share : "+peso(totalDue));
+                    System.out.println("  Previous Balance    : "+peso(prevBalance));
+                    System.out.println("  Amount Paid         : -"+peso(amount));
+                    System.out.println("  Remaining Balance   : "+peso(remaining));
+                    rule();break;}
                 case 2:{header("Delete / Correct Payment");String id=required("Payment ID to remove (then re-enter corrected payment): ");
                     boolean removed=data.payments.removeIf(p->p.getId().equals(id));message(removed?"Payment removed.":"Payment not found.");break;}
                 case 3:{header("Payment History");if(data.payments.isEmpty()){empty("payments");break;}
