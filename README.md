@@ -1,17 +1,15 @@
 
-# 1. Project Title
+## Dorm Bill Splitter and Payment Tracker
 
-Dorm Bill Splitter and Payment Tracker
-
-## 2. Project Description
+## Project Description
 
 The Dorm Bill Splitter and Payment Tracker is a Java-based console application designed to manage dormitory residents, slot assignments, shared bills, individual payments, and outstanding balances. The system simplifies bill allocation and payment tracking while maintaining organized records through local file storage.
 
-## 3. Problem Being Addressed
+## Problem Being Addressed
 
 Manually dividing shared dormitory expenses and tracking individual payments can lead to calculation errors, inaccurate balances, misplaced records, and misunderstandings among residents. The system addresses these problems by automating bill allocation, payment tracking, and record management.
 
-## 4. Project Objectives
+## Project Objectives
 
 - Manage dormitory resident and slot records.
 - Divide shared bills equally across occupied slots and distribute each slot's share among its occupants.
@@ -21,14 +19,14 @@ Manually dividing shared dormitory expenses and tracking individual payments can
 - Save and reload system records.
 - Apply Object-Oriented Programming (OOP) concepts in Java.
 
-## 5. Target Users
+## Target Users
 
 - **Dormitory Managers** – Manage resident records, slot assignments, bills, payments, and financial reports.
 - **Dormitory Residents** – Benefit from accurate bill allocations, organized payment records, and transparent outstanding balances.
 
 The system operates through a manager-controlled console interface.
 
-## 6. Main Features
+## Main Features
 
 - **Resident Management** – Manage dormitory resident information.
 - **Slot Management** – Assign residents to available dormitory slots.
@@ -40,7 +38,7 @@ The system operates through a manager-controlled console interface.
 - **Billing-Period Reports** – Generate summaries of bills, payments, and balances.
 - **File Persistence** – Save and reload system records through local file storage.
 
-## 7. Technologies Used
+## Technologies Used
 
 | Technology | Purpose |
 |---|---|
@@ -52,7 +50,7 @@ The system operates through a manager-controlled console interface.
 | Git | Version control |
 | GitHub | Repository hosting and collaboration |
 
-## 8. Team Members and Roles
+## eam Members and Roles
 
 | Team Member | Role |
 |---|---|
@@ -61,7 +59,7 @@ The system operates through a manager-controlled console interface.
 | Montalbo, Alexander John P. | Documentation |
 | Mortel, Paul Adrian M. | Design Programmer |
 
-## 9. OOP Concepts Demonstrated
+## OOP Concepts Demonstrated
 
 - **Classes and Objects** – Classes such as `Resident`, `Slot`, `Bill`, and `Payment` represent real-world entities and their corresponding attributes and behaviors.
 
@@ -81,7 +79,7 @@ The system also demonstrates additional programming concepts, including:
 - Object Serialization
 - Modular Programming
 
-## 10. Instructions for Running the Program
+## Instructions for Running the Program
 
 ### Prerequisites
 
@@ -117,7 +115,7 @@ The program creates a `dorm_records.dat` file in the directory where it is launc
 
 The same compilation and execution commands can be used in Windows PowerShell.
 
-## 11. Sample Screenshots
+## Sample Screenshots
 
 ### Main Menu
 
@@ -151,7 +149,7 @@ The same compilation and execution commands can be used in Windows PowerShell.
 
 ![Billing Report](screenshots/08-billing-report.png)
 
-## 12. Known Limitations
+## Known Limitations
 
 - The system currently operates through a console-based interface.
 - The application supports local, single-user operation only.
@@ -159,7 +157,7 @@ The same compilation and execution commands can be used in Windows PowerShell.
 - The current slot-balance view uses current occupants, while historical bills retain their original resident allocations.
 - The separate-class serialization format is incompatible with existing `.dat` files created by the original single-file version. Existing records should be backed up before switching versions.
 
-## 13. Future Improvements
+## Future Improvements
 
 - **Historical Slot Occupancy Reports** – Track previous resident assignments and changes in slot occupancy.
 
@@ -169,7 +167,7 @@ The same compilation and execution commands can be used in Windows PowerShell.
 
 - **User Authentication** – Implement individual login accounts and access permissions for dormitory managers and residents.
 
-## 14. Project Contributors
+## Project Contributors
 
 The following members contributed to the planning, development, design, testing, and documentation of the Dorm Bill Splitter and Payment Tracker:
 
