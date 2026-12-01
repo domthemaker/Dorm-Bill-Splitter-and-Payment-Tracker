@@ -50,7 +50,7 @@ The system operates through a manager-controlled console interface.
 | Git | Version control |
 | GitHub | Repository hosting and collaboration |
 
-## eam Members and Roles
+## Team Members and Roles
 
 | Team Member | Role |
 |---|---|
@@ -64,6 +64,24 @@ The system operates through a manager-controlled console interface.
 - **Classes and Objects** – Classes such as `Resident`, `Slot`, `Bill`, and `Payment` represent real-world entities and their corresponding attributes and behaviors.
 
 - **Encapsulation** – Private fields and controlled access through methods protect object data and maintain data integrity.
+
+public class Resident implements Serializable {
+    private static final long serialVersionUID = 1L;
+    private final String id;
+    private String name;
+    private String slotId;
+    private boolean active = true;
+
+    Resident(String id, String name) { this.id = id; this.name = name; }
+
+    String getId() { return id; }
+    String getName() { return name; }
+    void setName(String name) { this.name = name; }
+    String getSlotId() { return slotId; }
+    void setSlotId(String id) { slotId = id; }
+    boolean isActive() { return active; }
+    void setActive(boolean value) { active = value; }
+}
 
 - **Abstraction** – The abstract `Transaction` class defines common properties and behaviors shared by different transaction types.
 
